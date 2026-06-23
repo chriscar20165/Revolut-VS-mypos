@@ -130,10 +130,6 @@ tr:last-child td{border-bottom:none}
         <td class="right" id="m-annual">—</td>
       </tr>
       <tr class="totrow">
-        <td>Effective rate</td>
-        <td class="right">1.50%</td>
-        <td class="right" id="m-eff">—</td>
-      </tr>
     </tbody>
   </table>
 
@@ -173,7 +169,6 @@ function update(d){
   document.getElementById('m-credit').textContent=fmt(mc);
   document.getElementById('m-month').textContent=fmt(mt);
   document.getElementById('m-annual').textContent=fmt(ma);
-  document.getElementById('m-eff').textContent=pct(mt/SALES*100);
   document.getElementById('mp-mc').textContent=fmt(mt);
   const sm=REV-mt,sy=REV*12-ma,sp=sm/REV*100;
   const smel=document.getElementById('s-month');
