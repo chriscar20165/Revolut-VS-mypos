@@ -1,17 +1,25 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revolut vs myPOS — Cost Comparison</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-.wrap{padding:1.25rem;background:#1a1a1a;border-radius:12px;font-family:var(--font-sans);color:#ffffff}
+body{background:#111111;font-family:Arial,Helvetica,sans-serif;color:#ffffff;min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:2rem 1rem}
+.wrap{width:100%;max-width:780px;background:#1a1a1a;border-radius:12px;padding:1.5rem}
+h1{font-size:16px;font-weight:500;color:#aaaaaa;margin-bottom:1.5rem;letter-spacing:0.02em}
 .slider-row{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem}
 .slider-label{font-size:13px;color:#aaaaaa;white-space:nowrap}
 .slider-val{font-size:14px;font-weight:500;color:#ffffff;min-width:38px}
 .sep{font-size:14px;color:#555;margin:0 2px}
-input[type=range]{flex:1;accent-color:#555}
+input[type=range]{flex:1;accent-color:#555;cursor:pointer}
 .pills{display:flex;gap:8px;margin-bottom:1.25rem;flex-wrap:wrap}
 .pill{font-size:12px;padding:5px 13px;border-radius:20px;border:0.5px solid #444;color:#aaaaaa;cursor:pointer;background:transparent}
 .pill:hover{background:#252525}
 .pill.active{background:#1e3a5c;color:#7ab8e8;border-color:#378ADD}
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.25rem}
+@media(max-width:560px){.metrics{grid-template-columns:repeat(2,1fr)}}
 .mc{background:#252525;border-radius:8px;padding:.85rem 1rem}
 .mc-label{font-size:12px;color:#aaaaaa;margin-bottom:4px}
 .mc-val{font-size:22px;font-weight:500;color:#ffffff}
@@ -37,109 +45,113 @@ tr:last-child td{border-bottom:none}
 .bar{height:8px;border-radius:4px;transition:width .2s}
 .bar-amount{font-size:12px;font-weight:500;color:#fff;min-width:52px;text-align:right}
 .note{font-size:11px;color:#666;margin-top:1.1rem;line-height:1.6}
+.divider{border:none;border-top:0.5px solid #2a2a2a;margin:1.1rem 0}
 </style>
-
+</head>
+<body>
 <div class="wrap">
-<h2 class="sr-only">Revolut vs myPOS interactive fee comparison</h2>
+  <h1>Revolut Pro vs myPOS — Monthly cost comparison</h1>
 
-<div class="slider-row">
-  <span class="slider-label">Debit cards</span>
-  <input type="range" min="0" max="100" value="60" step="1" id="sl">
-  <span class="slider-val" id="d-out">60%</span>
-  <span class="sep">/</span>
-  <span class="slider-label">Credit</span>
-  <span class="slider-val" id="c-out">40%</span>
-</div>
-
-<div class="pills">
-  <span class="pill" data-v="80">80/20 (mostly debit)</span>
-  <span class="pill active" data-v="60">60/40 (typical UK)</span>
-  <span class="pill" data-v="50">50/50</span>
-  <span class="pill" data-v="30">30/70 (credit heavy)</span>
-</div>
-
-<div class="metrics">
-  <div class="mc"><div class="mc-label">Merchant sales</div><div class="mc-val">£4,568.80</div></div>
-  <div class="mc"><div class="mc-label">Transactions</div><div class="mc-val">159</div></div>
-  <div class="mc"><div class="mc-label">Revolut fees</div><div class="mc-val">£68.60</div></div>
-  <div class="mc"><div class="mc-label">myPOS total cost</div><div class="mc-val" id="mp-mc">—</div></div>
-</div>
-
-<div class="savings-grid">
-  <div class="sc">
-    <div class="sc-label">Monthly saving</div>
-    <div class="sc-val" id="s-month">—</div>
-    <div class="sc-sub" id="s-pct">—</div>
+  <div class="slider-row">
+    <span class="slider-label">Debit cards</span>
+    <input type="range" min="0" max="100" value="60" step="1" id="sl">
+    <span class="slider-val" id="d-out">60%</span>
+    <span class="sep">/</span>
+    <span class="slider-label">Credit</span>
+    <span class="slider-val" id="c-out">40%</span>
   </div>
-  <div class="sc">
-    <div class="sc-label">Yearly saving</div>
-    <div class="sc-val" id="s-year">—</div>
-    <div class="sc-sub" id="s-year-sub">—</div>
-  </div>
-</div>
 
-<table>
-  <thead>
-    <tr>
-      <th style="width:42%">Cost item</th>
-      <th class="right" style="width:29%">Revolut Pro</th>
-      <th class="right" style="width:29%">myPOS adhoc</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><span style="font-weight:500">Debit processing</span><div class="sub" id="d-sub"></div></td>
-      <td class="right" id="r-debit">—</td>
-      <td class="right" id="m-debit">—</td>
-    </tr>
-    <tr>
-      <td><span style="font-weight:500">Credit processing</span><div class="sub" id="c-sub"></div></td>
-      <td class="right" id="r-credit">—</td>
-      <td class="right" id="m-credit">—</td>
-    </tr>
-    <tr>
-      <td><span style="font-weight:500">Authorisation fees</span><div class="sub">3p × 159 txns</div></td>
-      <td class="right">£0.00</td>
-      <td class="right">£4.77</td>
-    </tr>
-    <tr>
-      <td><span style="font-weight:500">Terminal rental</span><div class="sub">£20 + VAT/month</div></td>
-      <td class="right">£0.00</td>
-      <td class="right">£24.00</td>
-    </tr>
-    <tr class="totrow">
-      <td>Monthly total</td>
-      <td class="right">£68.60</td>
-      <td class="right" id="m-month">—</td>
-    </tr>
-    <tr class="totrow">
-      <td>Annual total</td>
-      <td class="right">£823.20</td>
-      <td class="right" id="m-annual">—</td>
-    </tr>
-    <tr class="totrow">
-      <td>Effective rate</td>
-      <td class="right">1.50%</td>
-      <td class="right" id="m-eff">—</td>
-    </tr>
-  </tbody>
-</table>
-
-<div class="bar-section">
-  <div class="bar-title">Monthly cost comparison</div>
-  <div class="bar-row">
-    <span class="bar-name">Revolut</span>
-    <div class="bar-wrap"><div class="bar" id="b-rev" style="background:#378ADD"></div></div>
-    <span class="bar-amount">£68.60</span>
+  <div class="pills">
+    <span class="pill" data-v="80">80/20 (mostly debit)</span>
+    <span class="pill active" data-v="60">60/40 (typical UK)</span>
+    <span class="pill" data-v="50">50/50</span>
+    <span class="pill" data-v="30">30/70 (credit heavy)</span>
   </div>
-  <div class="bar-row">
-    <span class="bar-name">myPOS</span>
-    <div class="bar-wrap"><div class="bar" id="b-mp" style="background:#1D9E75"></div></div>
-    <span class="bar-amount" id="b-mp-label">—</span>
-  </div>
-</div>
 
-<div class="note">Merchant sales = £4,589.78 total money in, minus £0.98 Pro Cashback and £20.00 personal payment from Llewellyn G. Revolut fees = actual statement fees (£68.60). myPOS = (debit% × sales × 0.32%) + (credit% × sales × 0.62%) + (159 × £0.03) + £24.00 rental inc. VAT. Yearly figures assume same monthly volume.</div>
+  <div class="metrics">
+    <div class="mc"><div class="mc-label">Merchant sales</div><div class="mc-val">£4,568.80</div></div>
+    <div class="mc"><div class="mc-label">Transactions</div><div class="mc-val">159</div></div>
+    <div class="mc"><div class="mc-label">Revolut fees</div><div class="mc-val">£68.60</div></div>
+    <div class="mc"><div class="mc-label">myPOS total cost</div><div class="mc-val" id="mp-mc">—</div></div>
+  </div>
+
+  <div class="savings-grid">
+    <div class="sc">
+      <div class="sc-label">Monthly saving</div>
+      <div class="sc-val" id="s-month">—</div>
+      <div class="sc-sub" id="s-pct">—</div>
+    </div>
+    <div class="sc">
+      <div class="sc-label">Yearly saving</div>
+      <div class="sc-val" id="s-year">—</div>
+      <div class="sc-sub" id="s-year-sub">—</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:42%">Cost item</th>
+        <th class="right" style="width:29%">Revolut Pro</th>
+        <th class="right" style="width:29%">myPOS adhoc</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span style="font-weight:500">Debit processing</span><div class="sub" id="d-sub"></div></td>
+        <td class="right" id="r-debit">—</td>
+        <td class="right" id="m-debit">—</td>
+      </tr>
+      <tr>
+        <td><span style="font-weight:500">Credit processing</span><div class="sub" id="c-sub"></div></td>
+        <td class="right" id="r-credit">—</td>
+        <td class="right" id="m-credit">—</td>
+      </tr>
+      <tr>
+        <td><span style="font-weight:500">Authorisation fees</span><div class="sub">3p × 159 txns</div></td>
+        <td class="right">£0.00</td>
+        <td class="right">£4.77</td>
+      </tr>
+      <tr>
+        <td><span style="font-weight:500">Terminal rental</span><div class="sub">£20 + VAT/month</div></td>
+        <td class="right">£0.00</td>
+        <td class="right">£24.00</td>
+      </tr>
+      <tr class="totrow">
+        <td>Monthly total</td>
+        <td class="right">£68.60</td>
+        <td class="right" id="m-month">—</td>
+      </tr>
+      <tr class="totrow">
+        <td>Annual total</td>
+        <td class="right">£823.20</td>
+        <td class="right" id="m-annual">—</td>
+      </tr>
+      <tr class="totrow">
+        <td>Effective rate</td>
+        <td class="right">1.50%</td>
+        <td class="right" id="m-eff">—</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="bar-section">
+    <div class="bar-title">Monthly cost comparison</div>
+    <div class="bar-row">
+      <span class="bar-name">Revolut</span>
+      <div class="bar-wrap"><div class="bar" id="b-rev" style="background:#378ADD"></div></div>
+      <span class="bar-amount">£68.60</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-name">myPOS</span>
+      <div class="bar-wrap"><div class="bar" id="b-mp" style="background:#1D9E75"></div></div>
+      <span class="bar-amount" id="b-mp-label">—</span>
+    </div>
+  </div>
+
+  <div class="note">Based on Claudio's May 2026 Revolut statement. Merchant sales = £4,589.78 total money in, minus £0.98 Pro Cashback and £20.00 personal payment. Revolut fees = actual statement fees (£68.60). myPOS = (debit% × sales × 0.32%) + (credit% × sales × 0.62%) + (159 × £0.03) + £24.00 terminal rental inc. VAT. Yearly figures assume same monthly volume.</div>
 </div>
 
 <script>
@@ -184,3 +196,5 @@ document.querySelectorAll('.pill').forEach(p=>p.addEventListener('click',functio
 }));
 update(60);
 </script>
+</body>
+</html>
